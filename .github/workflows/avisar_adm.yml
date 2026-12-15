@@ -1,0 +1,23 @@
+ name: avisar_adm
+
+ on:
+   push:
+     branches:[main]
+
+ jobs:
+    avisar:
+      runs-on: ubuntu-latest
+      steps:
+        - name: atualizar
+          run: |
+            curl --fail -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $TOKEN" \
+            https://api.github.com/repos/TesteFallenGod/adm/dispatches \
+            -d "{\"event_type\":\"submodule-updated\",\"client_payload\":{\"repo\":\"$REPO\",\"sha\":\"$SHA\"}}" 
+          env:
+            TOKEN: ${{ secrets.segredo }}
+            REPO: ${{ github.repository }}
+            SHA: ${{ github.sha }}
+
+
